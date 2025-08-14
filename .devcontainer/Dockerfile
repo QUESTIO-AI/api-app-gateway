@@ -15,6 +15,10 @@ RUN dnf clean all
 # Install deps
 RUN dnf install -y sudo
 RUN dnf -y groupinstall 'Development Tools'
+RUN dnf install -y curl
+RUN dnf install -y vim
+RUN dnf install -y git
+RUN dnf install -y telnet
 RUN dnf install -y pcre
 RUN dnf install -y zlib
 RUN dnf install -y openssl
@@ -22,7 +26,7 @@ RUN dnf install -y php-devel
 
 RUN dnf install -y php
 RUN dnf install -y php-cli
-RUN  dnf install -y php-fpm
+RUN dnf install -y php-fpm
 RUN dnf install -y php-bcmath
 RUN dnf install -y php-imap
 RUN dnf install -y php-intl
@@ -57,7 +61,7 @@ RUN dnf install -y php-pecl-geoip
 RUN dnf install -y php-pecl-ip2location
 RUN dnf install -y php-pecl-geospatial
 RUN dnf install -y php-pecl-solr2
-# RUN dnf install -y php-pecl-sphinx
+# RUN dnf install -y php-pecl-sphinx # na remi 8.4
 RUN dnf install -y php-pecl-redis
 RUN dnf install -y php-pecl-memcached
 RUN dnf install -y php-pecl-varnish

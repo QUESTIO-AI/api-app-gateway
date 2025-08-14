@@ -10,12 +10,16 @@
   "customizations": {
     "vscode": {
       "extensions": [
-        "dbaeumer.vscode-eslint" // Example extension, add others as needed
+        "dbaeumer.vscode-eslint", // Example extension, add others as needed
+        "bmewburn.vscode-intelephense", // PHP Intelephense for language features
+        "xdebug.php-debug" // Xdebug for debugging
       ],
       "settings": {
         // Add VS Code settings here
       }
     }
   },
+  "forwardPorts": [8000], // Example: forward a port for a web server
+  //"postCreateCommand": "composer install", // Example: run a command after container creation
   "remoteUser": "vscode" // Use a non-root user within the container
 }
