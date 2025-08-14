@@ -1,0 +1,18 @@
+{
+      "image": "mcr.microsoft.com/devcontainers/php:8.2", // Example using a PHP-specific dev container image
+      // Or, for a more generic Enterprise Linux base:
+      // "image": "registry.access.redhat.com/ubi8/ubi", // Example UBI image
+      // "features": {
+      //   "ghcr.io/devcontainers/features/php:1": {} // Add PHP feature to a generic image
+      // },
+      "customizations": {
+        "vscode": {
+          "extensions": [
+            "bmewburn.vscode-intelephense", // PHP Intelephense for language features
+            "xdebug.php-debug" // Xdebug for debugging
+          ]
+        }
+      },
+      "forwardPorts": [8000], // Example: forward a port for a web server
+      "postCreateCommand": "composer install" // Example: run a command after container creation
+    }

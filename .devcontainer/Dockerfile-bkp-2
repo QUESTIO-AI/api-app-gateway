@@ -1,0 +1,82 @@
+     FROM --platform=linux/arm64/v8 rockylinux/rockylinux:9.6
+    #FROM --platform=linux/arm64/v8 warewulf-rockylinux:9
+    
+    # Install EPEL and Remi's repository
+    RUN dnf install -y epel-release
+    RUN dnf install -y https://rpms.remirepo.net/enterprise/remi-release-9.rpm
+    RUN dnf update -y
+    RUN dnf clean all
+
+    # Enable the desired PHP module (e.g., PHP 8.3)
+    # Adjust 'php:remi-8.4' if you need a different version
+    RUN dnf module enable -y php:remi-8.4 \
+        && dnf install -y php \
+        && dnf install -y php-cli \
+        && dnf install -y php-fpm \
+        && dnf install -y php-bcmath \
+        && dnf install -y php-imap \
+        && dnf install -y php-intl \
+        && dnf install -y php-ldap \
+        && dnf install -y php-lz4 \
+        && dnf install -y php-mbstring \
+        && dnf install -y php-pdo \
+        && dnf install -y php-snappy \
+        && dnf install -y php-soap \
+        && dnf install -y php-xml \
+        && dnf install -y php-gmp \
+        # && dnf install -y php-enchant \
+        && dnf install -y php-gd \
+        && dnf install -y php-mysqlnd \
+        && dnf install -y php-pgsql \
+        && dnf install -y php-pecl-mongodb \
+        && dnf install -y php-opcache \
+        && dnf install -y php-pecl-oauth \
+        && dnf install -y php-pecl-uuid \
+        && dnf install -y php-pecl-zip \
+        && dnf install -y php-pecl-ssh2 \
+        && dnf install -y php-pecl-ssdeep \
+        && dnf install -y php-pecl-stomp \
+        && dnf install -y php-pecl-mailparse \
+        && dnf install -y php-pecl-xpass \
+        && dnf install -y php-pecl-yaml \
+        && dnf install -y php-pecl-xmlrpc \
+        && dnf install -y php-pecl-imagick-im7 \
+        && dnf install -y php-pecl-libsodium \
+        && dnf install -y php-pecl-mcrypt \
+        && dnf install -y php-pecl-geoip \
+        && dnf install -y php-pecl-ip2location \
+        && dnf install -y php-pecl-geospatial \
+        && dnf install -y php-pecl-solr2 \
+        && dnf install -y pphp-pecl-sphinx \
+        && dnf install -y php-pecl-redis \
+        && dnf install -y php-pecl-memcached \
+        && dnf install -y php-pecl-varnish \
+        && dnf install -y php-pecl-opentelemetry \
+        && dnf install -y php-pecl-xdebug \
+        # && dnf install -y php-dbg \
+        # && dnf install -y php-pecl-vld \
+        # && dnf install -y php-pecl-trace \
+        # && dnf install -y php-pecl-timecop \
+        # && dnf install -y php-ioncube-loader \
+        # && dnf install -y install php-suhosin \
+        && dnf install -y mod_ssl \
+        && dnf install -y openssl \
+        && dnf install -y mod_security \
+        && dnf clean all
+
+    # Install Composer
+    COPY --from=composer:latest /usr/bin/composer /usr/local/bin/composer
+
+    RUN dnf install -y httpd \
+        && dnf install -y install -y nodejs \
+        && dnf clean all
+
+    # Create a non-root user (recommended for security)
+    RUN useradd -ms /bin/bash vscode \
+        && echo "vscode ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers
+
+    # Set the working directory
+    WORKDIR /workspaces/${localWorkspaceFolderBasename}
+
+    # Switch to the non-root user
+    USER vscode
