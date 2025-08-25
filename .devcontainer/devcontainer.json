@@ -10,9 +10,10 @@
   "customizations": {
     "vscode": {
       "extensions": [
-        "dbaeumer.vscode-eslint", // Example extension, add others as needed
-        "bmewburn.vscode-intelephense", // PHP Intelephense for language features
-        "xdebug.php-debug" // Xdebug for debugging
+        "dbaeumer.vscode-eslint",
+        "bmewburn.vscode-intelephense",
+        "xdebug.php-debug",
+        "kilocode.kilo-code"
       ],
       "settings": {
         // Add VS Code settings here
