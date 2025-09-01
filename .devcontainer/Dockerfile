@@ -2,9 +2,13 @@ FROM --platform=linux/arm64/v8 docker.io/rockylinux/rockylinux:9.6
 
  # Install EPEL and Remi's repository
 RUN dnf install -y epel-release
+RUN dnf config-manager --set-enabled crb
 RUN dnf module reset php -y && dnf install -y https://rpms.remirepo.net/enterprise/remi-release-9.rpm
 RUN dnf update -y
 RUN dnf clean all
+
+# system utilities
+RUN dnf install procps-ng
 
 # Enable the desired PHP module (e.g., PHP 8.3)
 # Adjust 'php:remi-8.4' if you need a different version
